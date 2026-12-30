@@ -1,0 +1,21 @@
+{
+  "method": "dataset_level_z_score",
+  "fit_split": "train",
+  "fit_scope": "all samples from all training windows; one global mean and one global standard deviation",
+  "per_window_normalization": false,
+  "validation_statistics_used": false,
+  "test_statistics_used": false,
+  "n_train_windows": 77542,
+  "samples_per_window": 321,
+  "total_train_samples": 24890982,
+  "mean": -0.0026334019215356035,
+  "std": 0.3302301835261193,
+  "std_ddof": 0,
+  "accumulation_dtype": "float64",
+  "stored_dtype": "float32",
+  "formula": "(x - mean) / std",
+  "intended_application": "Apply these exact training-derived statistics to Train and Validation now; apply unchanged to the held-out Test split in a later, separately authorized evaluation stage.",
+  "post_normalization_train_mean": 5.032128138101472e-12,
+  "post_normalization_train_std": 1.0000000000319713,
+  "original_arrays_modified": false
+}

@@ -1,0 +1,436 @@
+{
+  "experiment_name": "MITBIH_01_Baseline_CNN_Training",
+  "status": "initialized",
+  "created_utc": "2026-12-27 23:37:30 UTC",
+  "run_name": "Baseline_CNN_Run_003",
+  "project_root": "/content/mitbih_workspace/mitbih-arrhythmia-research",
+  "output_dir": "/content/drive/MyDrive/MITBIH_runs/Baseline_CNN_Run_003",
+  "data": {
+    "preprocessed_root": "data/processed/full_preprocessing_v1",
+    "splits_used": [
+      "train",
+      "val"
+    ],
+    "test_split_used": false,
+    "train_npz": "data/processed/full_preprocessing_v1/train/beats.npz",
+    "train_metadata": "data/processed/full_preprocessing_v1/train/metadata.csv",
+    "val_npz": "data/processed/full_preprocessing_v1/val/beats.npz",
+    "val_metadata": "data/processed/full_preprocessing_v1/val/metadata.csv",
+    "rows": {
+      "train": 77542,
+      "val": 16034
+    },
+    "metadata_columns": [
+      "beat_id",
+      "record",
+      "patient_group",
+      "class_label",
+      "annotation_index",
+      "annotation_ordinal",
+      "annotation_symbol",
+      "split",
+      "selected_lead",
+      "fs_hz",
+      "window_start",
+      "window_length",
+      "paced",
+      "noise_flag",
+      "flat_flag",
+      "clipping_flag",
+      "edge_distance_samples"
+    ],
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "F",
+      "Q"
+    ],
+    "class_encoding": {
+      "N": 0,
+      "S": 1,
+      "V": 2,
+      "F": 3,
+      "Q": 4
+    },
+    "window_length_samples": 321,
+    "r_peak_index": 160,
+    "sampling_frequency_hz": 360,
+    "preserve_original_sample_order": true,
+    "augmentation": false,
+    "weighted_loss": false,
+    "weighted_random_sampler": false,
+    "focal_loss": false,
+    "additional_preprocessing": false,
+    "normalization_source": "training windows only; dataset-level global Z-score"
+  },
+  "normalization": {
+    "method": "dataset_level_z_score",
+    "fit_split": "train",
+    "fit_scope": "all samples from all training windows; one global mean and one global standard deviation",
+    "per_window_normalization": false,
+    "validation_statistics_used": false,
+    "test_statistics_used": false,
+    "n_train_windows": 77542,
+    "samples_per_window": 321,
+    "total_train_samples": 24890982,
+    "mean": -0.0026334019215356035,
+    "std": 0.3302301835261193,
+    "std_ddof": 0,
+    "accumulation_dtype": "float64",
+    "stored_dtype": "float32",
+    "formula": "(x - mean) / std",
+    "intended_application": "Apply these exact training-derived statistics to Train and Validation now; apply unchanged to the held-out Test split in a later, separately authorized evaluation stage.",
+    "post_normalization_train_mean": 5.032128138101472e-12,
+    "post_normalization_train_std": 1.0000000000319713,
+    "original_arrays_modified": false
+  },
+  "model": {
+    "class": "ECGCNN1D",
+    "input_shape": [
+      "B",
+      1,
+      321
+    ],
+    "output_shape": [
+      "B",
+      5
+    ],
+    "conv_channels": [
+      1,
+      32,
+      64,
+      128,
+      128
+    ],
+    "kernel_sizes": [
+      7,
+      5,
+      3,
+      3
+    ],
+    "batch_norm": true,
+    "relu": true,
+    "max_pool_after_blocks": [
+      1,
+      2,
+      3
+    ],
+    "max_pool_kernel_size": 2,
+    "adaptive_avg_pool_output_size": 1,
+    "dropout": 0.3,
+    "classifier": "Linear(128 -> 5)",
+    "trainable_parameters": 85893,
+    "dummy_forward_input_shape": [
+      2,
+      1,
+      321
+    ],
+    "dummy_forward_output_shape": [
+      2,
+      5
+    ],
+    "dummy_forward_output_dtype": "torch.float32"
+  },
+  "training": {
+    "loss": "CrossEntropyLoss",
+    "loss_class_weights": null,
+    "loss_reduction": "mean",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "max_epochs": 40,
+    "early_stopping_patience": 8,
+    "early_stopping_min_improvement": 0.0005,
+    "early_stopping_monitored_metric": "val_macro_f1_nsvq",
+    "scheduler": "ReduceLROnPlateau",
+    "scheduler_mode": "max",
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 3,
+    "scheduler_min_lr": 1e-06,
+    "scheduler_monitored_metric": "val_macro_f1_nsvq",
+    "training_seed": 42,
+    "frozen_split_seed": 20260214,
+    "training_seed_independent_of_split_seed": true,
+    "train_shuffle": true,
+    "train_shuffle_generator_seed": 42,
+    "val_shuffle": false,
+    "data_loader_num_workers": 0,
+    "pin_memory": true,
+    "device": "cuda"
+  },
+  "validation": {
+    "primary_metric": "macro_f1_nsvq",
+    "macro_classes": [
+      "N",
+      "S",
+      "V",
+      "Q"
+    ],
+    "excluded_from_macro_f1_and_recall": "F (zero Validation support by frozen design)",
+    "confusion_matrix_labels": [
+      "N",
+      "S",
+      "V",
+      "F",
+      "Q"
+    ],
+    "confusion_matrix_shape": [
+      5,
+      5
+    ],
+    "secondary_metrics": [
+      "validation_loss",
+      "macro_recall_nsvq"
+    ],
+    "predicted_f_count_and_percent_reported": true,
+    "f_recall_and_f1": "undefined on Validation; stored as null, never inserted as artificial zero"
+  },
+  "environment": {
+    "timestamp_utc": "2026-12-27 23:37:30 UTC",
+    "python_version": "3.13.18",
+    "python_executable": "/usr/bin/python3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy_version": "2.4.6",
+    "pandas_version": "2.2.3",
+    "torch_version": "2.14.1+cu130",
+    "sklearn_version": "1.6.1",
+    "matplotlib_version": "3.10.0",
+    "cuda_version": "13.0",
+    "cudnn_version": 92400,
+    "cuda_available": true,
+    "device": "cuda",
+    "gpu_count": 1,
+    "gpu_names": [
+      "Tesla T4"
+    ],
+    "gpu_compute_capabilities": [
+      [
+        7,
+        5
+      ]
+    ],
+    "gpu_memory_gb": [
+      14.56
+    ],
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "deterministic_algorithms_requested": true,
+    "cublas_workspace_config": ":4096:8",
+    "pythonhashseed": "42"
+  },
+  "data_integrity": {
+    "train": {
+      "windows_shape": [
+        77542,
+        321
+      ],
+      "windows_dtype": "float32",
+      "windows_min": -3.2658262252807617,
+      "windows_max": 3.404026985168457,
+      "n_nan": 0,
+      "n_inf": 0,
+      "metadata_rows": 77542,
+      "label_rows": 77542,
+      "n_records": 34,
+      "n_patient_groups": 33,
+      "class_counts": {
+        "N": 64996,
+        "S": 2253,
+        "V": 5979,
+        "F": 419,
+        "Q": 3895
+      },
+      "flag_counts": {
+        "paced": 3884,
+        "noise_flag": 5162,
+        "flat_flag": 75,
+        "clipping_flag": 0
+      },
+      "selected_lead_counts": {
+        "MLII": 75357,
+        "V5": 2185
+      },
+      "fallback_v5_records": [
+        "102"
+      ],
+      "record_list": [
+        "102",
+        "103",
+        "105",
+        "106",
+        "108",
+        "109",
+        "111",
+        "112",
+        "114",
+        "115",
+        "117",
+        "119",
+        "121",
+        "124",
+        "200",
+        "201",
+        "202",
+        "203",
+        "207",
+        "210",
+        "213",
+        "214",
+        "215",
+        "217",
+        "219",
+        "220",
+        "221",
+        "222",
+        "223",
+        "228",
+        "230",
+        "232",
+        "233",
+        "234"
+      ],
+      "patient_group_list": [
+        "102",
+        "103",
+        "105",
+        "106",
+        "108",
+        "109",
+        "111",
+        "112",
+        "114",
+        "115",
+        "117",
+        "119",
+        "121",
+        "124",
+        "200",
+        "201",
+        "203",
+        "207",
+        "210",
+        "213",
+        "214",
+        "215",
+        "217",
+        "219",
+        "220",
+        "221",
+        "222",
+        "223",
+        "228",
+        "230",
+        "232",
+        "233",
+        "234"
+      ],
+      "row_order_preserved": true
+    },
+    "validation": {
+      "windows_shape": [
+        16034,
+        321
+      ],
+      "windows_dtype": "float32",
+      "windows_min": -2.7479658126831055,
+      "windows_max": 3.8818817138671875,
+      "n_nan": 0,
+      "n_inf": 0,
+      "metadata_rows": 16034,
+      "label_rows": 16034,
+      "n_records": 7,
+      "n_patient_groups": 7,
+      "class_counts": {
+        "N": 13434,
+        "S": 420,
+        "V": 116,
+        "F": 0,
+        "Q": 2064
+      },
+      "flag_counts": {
+        "paced": 2044,
+        "noise_flag": 888,
+        "flat_flag": 5,
+        "clipping_flag": 0
+      },
+      "selected_lead_counts": {
+        "MLII": 13807,
+        "V5": 2227
+      },
+      "fallback_v5_records": [
+        "104"
+      ],
+      "record_list": [
+        "100",
+        "101",
+        "104",
+        "116",
+        "123",
+        "209",
+        "212"
+      ],
+      "patient_group_list": [
+        "100",
+        "101",
+        "104",
+        "116",
+        "123",
+        "209",
+        "212"
+      ],
+      "row_order_preserved": true
+    },
+    "checks_passed": true,
+    "train_val_record_overlap": 0,
+    "train_val_patient_group_overlap": 0,
+    "shared_patient_group_201_202_in_train": true,
+    "validation_F_count_by_design": 0,
+    "sample_order_preserved": true,
+    "original_arrays_modified": false,
+    "held_out_split_loaded": false
+  },
+  "frozen_file_sha256": {
+    "frozen_audit_config": {
+      "path_relative_to_project": "configs/frozen_audit_config.json",
+      "size_bytes": 11116,
+      "sha256": "1e492936a8f9ff1ff676b172aa3e4f2c186e11930124626d9118f9428166cf60"
+    },
+    "preprocessing_full_config": {
+      "path_relative_to_project": "configs/preprocessing_full_config.json",
+      "size_bytes": 6189,
+      "sha256": "fe9b03a43b3a7fa65d4b6e7d656198eb73457e26b3d35a301465f1e022ef43d9"
+    },
+    "frozen_split_manifest": {
+      "path_relative_to_project": "reports/frozen_split_manifest.json",
+      "size_bytes": 5882,
+      "sha256": "96b7db05d0481f9c34d09680ef6ffda7d08b115fbd4a91563c5a175da1447478"
+    },
+    "class_order_source": {
+      "path_relative_to_project": "scripts/data_audit_config.py",
+      "size_bytes": 8612,
+      "sha256": "17ba17ed00e31b2f75de218b397fb5a423c4e796c029f99cc93ee8e037083846"
+    },
+    "train_beats_npz": {
+      "path_relative_to_project": "data/processed/full_preprocessing_v1/train/beats.npz",
+      "size_bytes": 77690714,
+      "sha256": "a727b5a4528ff1b5fae631debb2a003a2a45dea3d0021883dca957725b7306e6"
+    },
+    "train_metadata_csv": {
+      "path_relative_to_project": "data/processed/full_preprocessing_v1/train/metadata.csv",
+      "size_bytes": 6030916,
+      "sha256": "3b0ea4b43235fdc40887f611385e1e6d418101f2dc77253f0058257991e74b77"
+    },
+    "val_beats_npz": {
+      "path_relative_to_project": "data/processed/full_preprocessing_v1/val/beats.npz",
+      "size_bytes": 16160470,
+      "sha256": "4ba75e77e5ae707ed30252531f78d3bf7f8f4111a799efda2319ba67c28192a6"
+    },
+    "val_metadata_csv": {
+      "path_relative_to_project": "data/processed/full_preprocessing_v1/val/metadata.csv",
+      "size_bytes": 1179630,
+      "sha256": "031c9d95b0ae2534a7318a22c1ce884f7b6eb2ab266bd5893a7f20d99041ea23"
+    }
+  }
+}

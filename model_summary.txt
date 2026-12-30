@@ -1,0 +1,64 @@
+MIT-BIH Stage 01 — Baseline 1D CNN Model Summary
+Model class: ECGCNN1D
+Input shape: (B, 1, 321)  [batch, 1 channel, 321 samples]
+Output shape: (B, 5) raw logits  [N, S, V, F, Q]
+Trainable parameters: 85,893
+Parameter count method: sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+Architecture specification:
+  Conv1d(1 -> 32, kernel=7, padding=3, bias=True) -> BatchNorm1d(32) -> ReLU -> MaxPool1d(2)
+  Conv1d(32 -> 64, kernel=5, padding=2, bias=True) -> BatchNorm1d(64) -> ReLU -> MaxPool1d(2)
+  Conv1d(64 -> 128, kernel=3, padding=1, bias=True) -> BatchNorm1d(128) -> ReLU -> MaxPool1d(2)
+  Conv1d(128 -> 128, kernel=3, padding=1, bias=True) -> BatchNorm1d(128) -> ReLU
+  AdaptiveAvgPool1d(1) -> Flatten -> Dropout(p=0.3) -> Linear(128 -> 5)
+
+Dummy forward verification (eval mode, no BN updates): input=(2, 1, 321) -> output=(2, 5), dtype=torch.float32
+Device: cuda
+
+PyTorch module representation:
+ECGCNN1D(
+  (features): Sequential(
+    (0): Conv1d(1, 32, kernel_size=(7,), stride=(1,), padding=(3,))
+    (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (2): ReLU(inplace=True)
+    (3): MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (4): Conv1d(32, 64, kernel_size=(5,), stride=(1,), padding=(2,))
+    (5): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (6): ReLU(inplace=True)
+    (7): MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (8): Conv1d(64, 128, kernel_size=(3,), stride=(1,), padding=(1,))
+    (9): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (10): ReLU(inplace=True)
+    (11): MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (12): Conv1d(128, 128, kernel_size=(3,), stride=(1,), padding=(1,))
+    (13): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+    (14): ReLU(inplace=True)
+  )
+  (pool): AdaptiveAvgPool1d(output_size=1)
+  (classifier): Sequential(
+    (0): Dropout(p=0.3, inplace=False)
+    (1): Linear(in_features=128, out_features=5, bias=True)
+  )
+)
+
+Trainable parameter breakdown:
+Parameter                      Shape                         Count
+features.0.weight              (32, 1, 7)                      224
+features.0.bias                (32,)                            32
+features.1.weight              (32,)                            32
+features.1.bias                (32,)                            32
+features.4.weight              (64, 32, 5)                  10,240
+features.4.bias                (64,)                            64
+features.5.weight              (64,)                            64
+features.5.bias                (64,)                            64
+features.8.weight              (128, 64, 3)                 24,576
+features.8.bias                (128,)                          128
+features.9.weight              (128,)                          128
+features.9.bias                (128,)                          128
+features.12.weight             (128, 128, 3)                49,152
+features.12.bias               (128,)                          128
+features.13.weight             (128,)                          128
+features.13.bias               (128,)                          128
+classifier.1.weight            (5, 128)                        640
+classifier.1.bias              (5,)                              5
+TOTAL                                                       85,893
